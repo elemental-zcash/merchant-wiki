@@ -1,0 +1,379 @@
+# Contributing (/docs/contributing)
+
+## Write a useful guide [#write-a-useful-guide]
+
+1. Choose a merchant task and describe the expected result.
+2. Record the date, software versions, and network used for testing.
+3. Provide reproducible steps and expected outputs.
+4. Cover the most common failure and its recovery path.
+5. Link the upstream documentation supporting technical claims.
+
+## Content conventions [#content-conventions]
+
+Pages live in `apps/wiki/content/docs` as MDX files. Each page needs `title` and `description` frontmatter. Folder-level `meta.json` files control sidebar ordering.
+
+Use relative links or `/docs/...` links for other wiki pages. Label untested steps and unfinished sections clearly. Do not include real customer information, private keys, or recovery phrases in examples.
+
+## Verify a contribution [#verify-a-contribution]
+
+Run `pnpm typecheck` and `pnpm build` from the repository root. Preview with `pnpm dev`, then check the sidebar, internal links, search, and both color themes.
+
+
+# Your first payment (/docs/getting-started/first-payment)
+
+## Before testing [#before-testing]
+
+Use a supported test network where available. Confirm that the sending wallet, receiving wallet, and checkout all use the same network. Record software versions and the test configuration.
+
+## Walk through the flow [#walk-through-the-flow]
+
+1. Create an order with a reference, a requested amount, and an expiry policy.
+2. Generate a receiving address or payment request using your chosen tool.
+3. Open the request in the customer wallet and inspect the recipient and amount.
+4. Send the test payment.
+5. Verify receipt in the merchant wallet or payment service.
+6. Apply your acceptance policy before marking the order paid.
+7. Record the payment against the order and test the receipt or fulfillment step.
+
+## Exercise exceptions [#exercise-exceptions]
+
+Repeat with an expired request, a partial payment, and a duplicate submission. Check that staff can see what happened and that fulfillment occurs only once.
+
+## To expand [#to-expand]
+
+Add a tested walkthrough with screenshots, wallet versions, network details, expected statuses, and recovery steps.
+
+
+# Getting started (/docs/getting-started)
+
+## Choose a checkout path [#choose-a-checkout-path]
+
+| Path | What to document before launch |
+| --- | --- |
+| In-person payment | Staff workflow, QR display, and payment verification |
+| Online invoices | Order association, invoice expiry, and fulfillment rules |
+| Custom integration | Wallet interface, payment detection, and recovery behavior |
+
+Start with one path, a test environment, and a written acceptance policy. Compare [payment processors and integration paths](/docs/integrations), then prepare your [accounting and regulatory checklist](/docs/operations/accounting-and-regulation).
+
+## Prepare your setup [#prepare-your-setup]
+
+- [ ] Identify the wallet or payment service that will receive payments.
+- [ ] Confirm the supported network and receiving address types.
+- [ ] Assign responsibility for backups and access to funds.
+- [ ] Define when a payment is considered accepted.
+- [ ] Plan how staff will handle late, missing, or incorrect amounts.
+
+## Next step [#next-step]
+
+Run through the [first payment checklist](/docs/getting-started/first-payment), then document the exact software versions and results.
+
+
+# Zcash Merchant Wiki (/docs)
+
+This community handbook brings merchant workflows, integration notes, and operational checklists into one place.
+
+<Callout title="Initial skeleton">
+The wiki is under development. Starter checklists are included; wallet-specific instructions and integration walkthroughs still need tested examples.
+</Callout>
+
+## Find your starting point [#find-your-starting-point]
+
+<Cards>
+  <Card title="Getting started" description="Choose a checkout path and prepare a first payment." href="/docs/getting-started" />
+  <Card title="Wallets and addresses" description="Understand receiving addresses and wallet responsibilities." href="/docs/wallets" />
+  <Card title="Payment workflows" description="Plan requests, verification, and exceptions." href="/docs/payments" />
+  <Card title="Integrations" description="Explore BTCPay Server and custom checkout work." href="/docs/integrations" />
+</Cards>
+
+## How this handbook grows [#how-this-handbook-grows]
+
+Each guide should describe its tested environment, link upstream sources, and explain what a merchant should see at every step. [Contribute a guide](/docs/contributing) or start with the [resource directory](/docs/resources).
+
+
+# BTCPay Server (/docs/integrations/btcpay-server)
+
+## Upstream project [#upstream-project]
+
+The [Zcash plugin project](https://github.com/btcpay-zcash/btcpayserver-zcash-plugin) provides Zcash support for BTCPay Server. Use its current installation documentation as the source of deployment instructions.
+
+<Callout title="Guide status">
+This page is a documentation outline. No deployment or compatibility verification is recorded here yet.
+</Callout>
+
+## Hosting and fees [#hosting-and-fees]
+
+BTCPay is self-hosted software with no software processing fee; hosting, maintenance, and Zcash network fees still need to be budgeted. See the [payment tools comparison](/docs/integrations) and [BTCPay FAQ](https://docs.btcpayserver.org/FAQ/General/).
+
+The [Zcash plugin README](https://github.com/btcpay-zcash/btcpayserver-zcash-plugin) currently warns that all stores in an instance share one wallet and advises against sharing the instance. Review that limitation before deployment.
+
+## Walkthrough to add [#walkthrough-to-add]
+
+1. Record the BTCPay Server and plugin versions.
+2. Describe the node and wallet service requirements.
+3. Install the plugin using upstream instructions.
+4. Configure the store's payment method.
+5. Create and pay a test invoice.
+6. Verify payment status, order completion, and reconciliation.
+
+## Limitations to verify [#limitations-to-verify]
+
+Document wallet sharing across stores, access boundaries, supported address types, backup behavior, and any restrictions stated by the plugin version under test.
+
+
+# Custom checkout (/docs/integrations/custom-checkout)
+
+## Choose a wallet backend [#choose-a-wallet-backend]
+
+For an existing Bitcoin or Monero payment stack, start with the [wallet backend comparison](/docs/integrations#wallet-backends-for-developers): zecd uses Bitcoin Core-style RPC, while zcash-wallet-rpc exposes Monero-style operations through custom HTTP endpoints. Follow the upstream projects for API details.
+
+## Separate responsibilities [#separate-responsibilities]
+
+| Component | Responsibility |
+| --- | --- |
+| Checkout | Order details, requested amount, and expiry policy |
+| Wallet or payment service | Receiving requests and reporting incoming payments |
+| Payment worker | Matching observed payments and applying acceptance rules |
+| Fulfillment | Completing accepted orders once |
+| Operations | Monitoring, reconciliation, and exception handling |
+
+## Design checklist [#design-checklist]
+
+- Represent ZEC amounts with an exact decimal or integer base-unit format.
+- Persist order references and payment associations.
+- Make event processing and fulfillment safe to retry.
+- Keep spending credentials out of browser code.
+- Handle disconnected services and delayed observations.
+
+## To expand [#to-expand]
+
+Add a concrete API walkthrough, a versioned event schema, and tests for retries, partial payments, and service restarts.
+
+
+# Payment processors and integrations (/docs/integrations)
+
+Start with the checkout experience you need: payment links, an online-store integration, or a point of sale. [ZecHub's payment processor directory](https://zechub.wiki/payment-processors) is a useful overview of the Zcash ecosystem, including BTCPay Server, CipherPay, ZGo, Flexa, NOWPayments, CoinGate, and Plisio. Follow each project's current documentation for availability, supported payment types, and terms.
+
+## Merchant checkout tools [#merchant-checkout-tools]
+
+| Option | Hosting and control | Fees and operating costs |
+| --- | --- | --- |
+| [BTCPay Server with the Zcash plugin](https://github.com/btcpay-zcash/btcpayserver-zcash-plugin) | Self-hosted invoicing and store integrations. You operate the server and the plugin's wallet/node services. | BTCPay software charges no processing fee. Budget for hosting, maintenance, and network transaction fees. A third-party host may charge separately. |
+| [CipherPay](https://www.cipherpay.app/en/docs) | Hosted checkout, payment links, store integrations, and POS; self-hosting is also available. Its non-custodial model uses a viewing key to detect payments sent to your wallet. | Its [FAQ](https://www.cipherpay.app/en/faq) currently lists a 1% payment fee for the hosted service and free self-hosting. Infrastructure and network fees are separate costs. |
+
+BTCPay's [general FAQ](https://docs.btcpayserver.org/FAQ/General/) describes the software's fee model. Zcash support comes through the plugin: its README currently warns that stores share one Zcash wallet, so the instance should not be shared with other merchants. See our [BTCPay overview](/docs/integrations/btcpay-server).
+
+Non-custodial hosting still involves a data-access decision: a service with your viewing key can inspect wallet activity even though it cannot spend your funds.
+
+## Compare the whole cost [#compare-the-whole-cost]
+
+Distinguish **processor fees**, **network transaction fees**, **hosting and support**, and **conversion or withdrawal costs**. Free software does not make on-chain transactions free. Zcash's conventional fee mechanism is described in [ZIP 317](https://zips.z.cash/zip-0317); check the wallet's quoted fee for the actual transaction, including refunds.
+
+Before choosing, check shielded-payment support, wallet compatibility, who holds keys, what data the service can see, exports for accounting, and whether settlement is in ZEC or converted funds. Recheck pricing and regional availability with the provider.
+
+## Wallet backends for developers [#wallet-backends-for-developers]
+
+If you already run a Bitcoin- or Monero-based payment stack, these projects provide a Zcash wallet interface behind your own checkout. You supply the invoice, order-matching, and fulfillment logic.
+
+| Project | Familiar interface | Integration considerations |
+| --- | --- | --- |
+| [zcash-wallet-rpc](https://github.com/elemental-pay/zcash-wallet-rpc) | Monero-style account, address, and transfer operations, with names such as `create_address` and `get_transfers`. | The current implementation uses custom HTTP POST paths. Treat it as an adaptation path for a Monero-oriented stack, and verify request/response mappings rather than assuming wire compatibility. |
+| [zecd](https://zecd.org/) | Bitcoin Core-style JSON-RPC, including `getnewaddress`, `listtransactions`, and `sendtoaddress`. | Designed for Bitcoin RPC clients. Review its compatibility boundaries and Zcash-specific behavior before reusing your existing integration. |
+
+The Monero-style comparison is based on [zcash-wallet-rpc's routing source](https://github.com/elemental-pay/zcash-wallet-rpc/blob/c6c38123add00c2565f4c16c9839f187215a44dc/src/rpc/router.rs) and the [Monero wallet RPC reference](https://docs.getmonero.org/rpc-library/wallet-rpc/). zecd documents its interface and deployment choices on [zecd.org](https://zecd.org/). These are overview pointers; neither backend has been integration-tested by this wiki.
+
+For implementation planning, see [custom checkout](/docs/integrations/custom-checkout). For business preparation, see [accounting and regulation](/docs/operations/accounting-and-regulation).
+
+*Project descriptions and pricing checked on 13 October 2026.*
+
+
+# Accounting and regulation (/docs/operations/accounting-and-regulation)
+
+Set up your bookkeeping alongside your checkout. [bitcoin.rocks' business guide](https://bitcoin.rocks/en/business) is a useful merchant-oriented reference for wallets, accounting, and customer-facing resources. Its Bitcoin-specific claims and tools need separate verification for Zcash.
+
+## Keep useful records [#keep-useful-records]
+
+For each payment, retain the order or invoice reference, date and time, ZEC amount, transaction reference, local-currency valuation and its rate source, and any processor or network fees. Track refunds and later conversions or spending separately, and reconcile wallet or processor exports with your sales records.
+
+Agree with your accountant how to value receipts, track the cost basis of retained ZEC, and account for subsequent disposals. Keep business and personal records separate. Shielded payments still need business records; the checkout and wallet exports should let you reconcile them without relying on a public block explorer.
+
+## Start with your jurisdiction [#start-with-your-jurisdiction]
+
+Rules depend on your business location and activity. Ask a local accountant or adviser about income recognition, gains or losses on disposal, sales tax or VAT, retention periods, and any reporting obligations. Check local rules before offering custody, exchange, or payment services for others; accepting payment for your own goods is a different business model.
+
+These official references are starting points for their named jurisdictions:
+
+| Jurisdiction | Reference | What to look for |
+| --- | --- | --- |
+| United States — tax | [IRS digital assets guidance](https://www.irs.gov/filing/digital-assets) | Records, valuation, business receipts, and later dispositions. |
+| United Kingdom — tax | [HMRC: cryptoassets for businesses](https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto40000) and [business income paid in cryptoassets](https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto40350) | Business tax treatment and valuation of cryptoasset receipts. |
+| United States — financial regulation | [FinCEN guidance on virtual-currency business models](https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-certain-business-models) | How activities involving custody, exchange, or transmission may be classified. |
+
+For other countries, start with the local tax authority and financial regulator. Also check consumer protection, refund, privacy, and recordkeeping requirements for your store. A processor's onboarding policy does not determine your legal obligations.
+
+This page is an orientation guide, not jurisdiction-specific tax or legal advice. Sources reviewed on 13 October 2026; consult the current official guidance for your situation.
+
+
+# Merchant operations (/docs/operations)
+
+## Daily review [#daily-review]
+
+- Reconcile accepted payments with completed orders.
+- Review unresolved and unmatched payments.
+- Check wallet synchronization and payment-service health.
+- Confirm staff can find the current support procedure.
+
+## Accounting and regulation [#accounting-and-regulation]
+
+Prepare payment records and review the rules applicable to your business. See [accounting and regulation](/docs/operations/accounting-and-regulation) for a short checklist and official reference links.
+
+## Runbooks to add [#runbooks-to-add]
+
+| Runbook | Questions it should answer |
+| --- | --- |
+| Backup and recovery | Who owns recovery, and when was restoration tested? |
+| Service outage | How are new orders and pending payments handled? |
+| Reconciliation | Which records connect each order to its payment? |
+| Access review | Who can receive, inspect, and spend funds? |
+| Customer support | How are payment exceptions investigated and resolved? |
+
+## To expand [#to-expand]
+
+Add example reconciliation exports, monitoring checks, and a recovery exercise using the chosen integration.
+
+
+# Verification and confirmations (/docs/payments/confirmations)
+
+## Verify on the receiving side [#verify-on-the-receiving-side]
+
+Check the recipient, received amount, network, and the order association using your merchant wallet or payment service. A customer's screenshot is not a receiving-side record.
+
+## Write an acceptance policy [#write-an-acceptance-policy]
+
+Define which observed status allows fulfillment and which cases require review. Record how your service exposes confirmations and how it behaves when synchronization is interrupted.
+
+Keep payment detection separate from order fulfillment. Repeated events or retries should not deliver an order twice.
+
+## To expand [#to-expand]
+
+Add integration-specific status mappings, tested confirmation examples, and procedures for network reorganizations, wallet resynchronization, and stale invoice displays.
+
+
+# Payment workflows (/docs/payments)
+
+## Track an explicit lifecycle [#track-an-explicit-lifecycle]
+
+A checkout can distinguish these business states:
+
+1. **Awaiting payment:** a request has been created.
+2. **Detected:** the wallet or service has observed an incoming payment.
+3. **Accepted:** the payment meets the merchant's acceptance policy.
+4. **Fulfilled:** the order has been completed.
+5. **Needs review:** the payment is late, incomplete, duplicated, or otherwise unexpected.
+
+These are suggested application states, not network statuses. Map them to the events your integration actually provides.
+
+## Build the flow [#build-the-flow]
+
+- [Create a payment request](/docs/payments/payment-requests).
+- [Define verification and confirmation rules](/docs/payments/confirmations).
+- [Document refunds and exceptions](/docs/payments/refunds).
+
+
+# Payment requests (/docs/payments/payment-requests)
+
+## Standard payment links [#standard-payment-links]
+
+[ZIP 321](https://zips.z.cash/zip-0321) defines Zcash payment request URIs using the `zcash:` scheme. Compatible wallets can use a link or QR code to populate a payment.
+
+## Request checklist [#request-checklist]
+
+- Generate the request with a library or payment tool that implements the standard.
+- Include the intended recipient and amount.
+- Confirm both the address and request use the intended network.
+- Test the QR code and deep link with the wallets you support.
+- Show a readable amount and recipient alongside the QR code.
+- Keep order association and expiry logic in your checkout system.
+
+A payment request does not prove that payment occurred. Verification belongs in the receiving wallet or payment service.
+
+## To expand [#to-expand]
+
+Add valid test-network URI examples, a tested wallet compatibility table, and guidance for memo-based order association where supported.
+
+
+# Refunds and exceptions (/docs/payments/refunds)
+
+## Exception queue [#exception-queue]
+
+Track partial payments, overpayments, expired invoices, and payments with no matched order. Preserve the order reference, requested amount, observed amount, and the review outcome.
+
+## Refund workflow to document [#refund-workflow-to-document]
+
+1. Find the original order and verify the received payment.
+2. Confirm the refund amount and a recipient address with the customer.
+3. Check the network and supported address type.
+4. Apply the business's authorization process.
+5. Send the refund and record its transaction reference.
+6. Notify the customer through the existing order-support channel.
+
+## To expand [#to-expand]
+
+Add a tested refund walkthrough, fee handling, duplicate-refund prevention, and templates for customer support.
+
+
+# Resources (/docs/resources)
+
+## Zcash [#zcash]
+
+- [Zcash documentation](https://zcash.readthedocs.io/): technical documentation and integration references.
+- [Zcash Improvement Proposals](https://zips.z.cash/): protocol and wallet standards.
+- [ZIP 316](https://zips.z.cash/zip-0316): Unified Addresses and Unified Viewing Keys.
+- [ZIP 321](https://zips.z.cash/zip-0321): payment request URIs.
+
+## Integration projects [#integration-projects]
+
+- [BTCPay Server documentation](https://docs.btcpayserver.org/).
+- [Zcash plugin for BTCPay Server](https://github.com/btcpay-zcash/btcpayserver-zcash-plugin).
+
+## Merchant overviews and business guidance [#merchant-overviews-and-business-guidance]
+
+- [ZecHub payment processors](https://zechub.wiki/payment-processors): a directory of Zcash payment options.
+- [bitcoin.rocks for businesses](https://bitcoin.rocks/en/business): a merchant-oriented reference; verify Bitcoin-specific details before applying them to Zcash.
+- [Accounting and regulation](/docs/operations/accounting-and-regulation): recordkeeping guidance and official references labeled by jurisdiction.
+
+## Wallet backends and checkout tools [#wallet-backends-and-checkout-tools]
+
+- [CipherPay documentation](https://www.cipherpay.app/en/docs) and [hosting/pricing FAQ](https://www.cipherpay.app/en/faq).
+- [zcash-wallet-rpc](https://github.com/elemental-pay/zcash-wallet-rpc): wallet backend with Monero-style operations.
+- [zecd](https://zecd.org/): wallet server with a Bitcoin Core-style RPC interface.
+- [Payment processors and integrations](/docs/integrations): compare hosting, fees, and developer integration paths.
+
+## Wiki development [#wiki-development]
+
+- [Fumadocs documentation](https://www.fumadocs.dev/docs).
+- [Next.js documentation](https://nextjs.org/docs).
+
+When adding a resource, explain its purpose and prefer the project's own documentation.
+
+
+# Wallets and addresses (/docs/wallets)
+
+## Address basics [#address-basics]
+
+Zcash supports transparent and shielded payments. Unified Addresses can encode multiple receiver types; compatibility depends on the sending wallet and the receivers included in the address. Test the actual customer-to-merchant wallet pairing rather than inferring privacy from an address alone.
+
+Sources: [Zcash address documentation](https://zcash.readthedocs.io/en/master/rtd_pages/addresses.html) and [ZIP 316: Unified Addresses](https://zips.z.cash/zip-0316).
+
+## Wallet evaluation checklist [#wallet-evaluation-checklist]
+
+- Supported networks and receiving address types.
+- Payment request and QR-code compatibility.
+- Synchronization status and incoming payment visibility.
+- Backup and restore procedures.
+- Staff access and separation of receiving from spending permissions.
+- Available exports or APIs for order reconciliation.
+
+## To expand [#to-expand]
+
+Add versioned wallet guides with tested receive, restore, and reconciliation flows. Keep recovery phrases and private keys out of screenshots and examples.

@@ -1,0 +1,22 @@
+# Handbook
+
+- [Zcash Merchant Wiki](/docs): A practical starting point for accepting Zcash in your business.
+- Getting started
+  - [Getting started](/docs/getting-started): Plan how Zcash fits into your checkout.
+  - [Your first payment](/docs/getting-started/first-payment): A checklist for testing the complete customer journey.
+- Wallets and addresses
+  - [Wallets and addresses](/docs/wallets): Receiving payments and understanding wallet responsibilities.
+- Payments
+  - [Payment workflows](/docs/payments): Follow a payment from checkout to fulfillment.
+  - [Payment requests](/docs/payments/payment-requests): Plan payment links, QR codes, and order association.
+  - [Verification and confirmations](/docs/payments/confirmations): Decide when your checkout can accept a payment.
+  - [Refunds and exceptions](/docs/payments/refunds): Create a repeatable support workflow.
+- Integrations
+  - [Payment processors and integrations](/docs/integrations): Compare merchant checkout tools and wallet backends for an existing stack.
+  - [BTCPay Server](/docs/integrations/btcpay-server): A scaffold for a tested Zcash plugin guide.
+  - [Custom checkout](/docs/integrations/custom-checkout): An implementation outline for wallet-backed payments.
+- Operations
+  - [Merchant operations](/docs/operations): Keep the payment workflow observable and recoverable.
+  - [Accounting and regulation](/docs/operations/accounting-and-regulation): Prepare payment records and find guidance for your business's jurisdiction.
+- [Resources](/docs/resources): Primary references and places to continue research.
+- [Contributing](/docs/contributing): Turn real merchant experience into reusable guides.
