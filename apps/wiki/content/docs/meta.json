@@ -1,0 +1,13 @@
+{
+  "title": "Handbook",
+  "pages": [
+    "index",
+    "getting-started",
+    "wallets",
+    "payments",
+    "integrations",
+    "operations",
+    "resources",
+    "contributing"
+  ]
+}

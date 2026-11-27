@@ -1,0 +1,9 @@
+{
+  "title": "Payments",
+  "pages": [
+    "index",
+    "payment-requests",
+    "confirmations",
+    "refunds"
+  ]
+}

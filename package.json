@@ -1,0 +1,16 @@
+{
+  "name": "merchant-wiki",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=22.13.0",
+    "pnpm": ">=12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @merchant-wiki/wiki dev",
+    "build": "pnpm -r build",
+    "start": "pnpm --filter @merchant-wiki/wiki start",
+    "typecheck": "pnpm -r typecheck"
+  }
+}
